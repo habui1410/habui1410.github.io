@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SRS: Online Credit Card Registration | Ha Bui</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="wrap"><a class="brand" href="index.html">HA BUI</a><nav><a href="index.html#projects">← Back to projects</a></nav></div></header>
+<div class="doc">
+<div class="eyebrow">Project 3 · Business Analysis</div>
+<h1>Software Requirements Specification</h1>
+<p style="font-size:20px;color:var(--muted);margin:0 0 6px">MX3 BANK: Online credit card registration (for customers with a savings account)</p>
+<div class="banner"><b>Practice project</b> from the IT Business Analyst course (MindX Academy, 2026), done in a team of three. The document below is shown in full and in its original language (Vietnamese); section titles are in English for easy navigation. <a href="https://www.figma.com/design/PC0Xudr6jMN3ljmi6VgUlf/MX3-Bank?node-id=0-1&amp;p=f" target="_blank" rel="noopener">Open the Figma prototype →</a></div>
+
+<table>
+<tr><th>Project name</th><td>Hệ thống Đăng ký Thẻ Tín dụng Online dựa trên Tiền gửi Tiết kiệm (Deposit-backed Credit Card)</td></tr>
+<tr><th>Version</th><td>v1.0</td></tr>
+<tr><th>Created</th><td>30/10/2026</td></tr>
+<tr><th>Status</th><td>Hoàn thiện</td></tr>
+</table>
+
+<div class="toc"><b>Contents</b>
+<a href="#s1">1. Project introduction</a><a href="#s2">2. Background &amp; references</a><a href="#s3">3. General description</a><a href="#s4">4. Current business process</a><a href="#s5">5. Proposed business process</a><a href="#s6">6. Use cases (UC01–UC03)</a><a href="#s7">7. Functional &amp; non-functional requirements</a></div>
+
+<h2 id="s1">1. Giới thiệu dự án (Introduction)</h2>
+<h3>1.1 Mục đích</h3>
+<p>Tài liệu SRS này mô tả chi tiết các yêu cầu kỹ thuật và nghiệp vụ cho tính năng Đăng ký và Phát hành Thẻ tín dụng Tức thì dựa trên Sổ tiết kiệm Online (Pre-approved) trên ứng dụng Mobile Banking.</p>
+<ul>
+<li>Cung cấp cơ sở cho Đội ngũ Phát triển (Dev, Mobile, Backend) xây dựng luồng hệ thống tự động 100%.</li>
+<li>Làm chuẩn kiểm thử (QA/QC) và nghiệm thu người dùng (UAT).</li>
+<li>Làm tài liệu chuẩn hóa tham chiếu giữa Business Analyst, Risk &amp; Compliance, và IT Team.</li>
+</ul>
+<h3>1.2 Phạm vi dự án</h3>
+<h4>IN-SCOPE (Trong phạm vi)</h4>
+<ul>
+<li>Luồng đăng ký trực tiếp từ Banner/Widget Pre-approved trên Mobile Banking.</li>
+<li>Phát hành Thẻ phi vật lý (Virtual Card) trực tuyến.</li>
+<li>Nhóm tính năng Quản lý thẻ số: Bật/Tắt (Khóa/Mở) thẻ tức thì, Cài đặt hạn mức giao dịch trong ngày.</li>
+</ul>
+<h4>OUT-OF-SCOPE (Ngoài phạm vi)</h4>
+<ul>
+<li>Kiểm tra / Tra cứu CIC Real-time trong lúc khách hàng thao tác trên App (dữ liệu đã được lọc định kỳ trước đó).</li>
+<li>Luồng thẩm định giấy tờ thu nhập truyền thống (sao kê lương, hợp đồng lao động).</li>
+<li>Quy trình đăng ký và duyệt thủ công tại chi nhánh (Offline Branch).</li>
+</ul>
+<h3>1.3 Định nghĩa</h3>
+<table>
+<tr><th>Thuật ngữ</th><th>Giải thích</th></tr>
+<tr><td>Deposit-backed Credit Card</td><td>Thẻ tín dụng được cấp hạn mức dựa trên tài sản thế chấp/tiền gửi tiết kiệm online tại ngân hàng.</td></tr>
+<tr><td>Pre-approved Offer</td><td>Đề xuất mở thẻ tín dụng đã được ngân hàng phê duyệt sơ bộ trước về điều kiện tín dụng.</td></tr>
+<tr><td>Virtual Card (Thẻ phi vật lý)</td><td>Thẻ tín dụng số hiển thị trên App, có đầy đủ số thẻ, ngày hết hạn, CVV để thanh toán online tức thì.</td></tr>
+<tr><td>CIC</td><td>Trung tâm Thông tin Tín dụng Quốc gia Việt Nam.</td></tr>
+<tr><td>FR</td><td>Functional Requirement — Yêu cầu chức năng</td></tr>
+<tr><td>NFR</td><td>Non-Functional Requirement — Yêu cầu phi chức năng</td></tr>
+<tr><td>UC</td><td>Use Case — Kịch bản sử dụng</td></tr>
+<tr><td>BPMN</td><td>Business Process Model and Notation — Ký hiệu mô hình quy trình</td></tr>
+</table>
+
+<h2 id="s2">2. Bối cảnh dự án &amp; Tài liệu tham khảo (Background &amp; references)</h2>
+<h3>2.1 Bối cảnh dự án</h3>
+<p>Hiện nay, việc mở thẻ tín dụng truyền thống thường đòi hỏi khách hàng phải chứng minh thu nhập phức tạp, nộp hồ sơ giấy và chờ thẩm định từ 3 – 5 ngày. Mặc dù nhiều khách hàng có lượng tiền gửi tiết kiệm lớn trên Mobile Banking (cam kết tài chính cao, lịch sử tín dụng sạch), họ vẫn gặp rào cản khi tiếp cận thẻ tín dụng.</p>
+<p>Dự án này giải quyết triệt để nút thắt trên bằng cách tận dụng dữ liệu tiền gửi nội bộ để cấp hạn mức tự động 100% online mà không cần thẩm định thủ công.</p>
+<h3>2.2 Điểm đặc biệt khiến dự án khác biệt trên thị trường</h3>
+<p><b>Zero-Touch &amp; Instant Virtual Card Delivery</b> (Phát hành thẻ ảo tức thì không can thiệp thủ công): Các sản phẩm trên thị trường thường vẫn yêu cầu chờ nhân viên phê duyệt hoặc kiểm tra hồ sơ sau khi đăng ký. Dự án này tự động hóa 100% quy trình backend. Ngay sau khi được phê duyệt trực tuyến, khách hàng có Thẻ ảo (Virtual Card) kích hoạt trên App để liên kết Apple Pay/Google Pay/Thanh toán e-Commerce.</p>
+<h3>2.3 Mục tiêu dự án</h3>
+<table>
+<tr><th>Mục tiêu</th><th>Mô tả</th></tr>
+<tr><td>Kinh doanh</td><td><ul>
+<li><b>Thúc đẩy tăng trưởng tín dụng số an toàn:</b> Phát hành thành công lượng lớn thẻ tín dụng mới thông qua kênh mobile banking bằng cách khai thác hiệu quả tệp khách hàng tiền gửi tiết kiệm hiện hữu sẵn có.</li>
+<li><b>Tối ưu hóa chi phí vận hành:</b> Cắt giảm 100% chi phí nhân sự cho khâu thẩm định giấy tờ truyền thống, thu thập hồ sơ và nhập liệu thủ công nhờ tự động hóa toàn bộ quy trình (End-to-End Paperless).</li>
+<li><b>Tăng tỷ lệ chuyển đổi (Conversion Rate):</b> Đạt tỷ lệ hoàn thành đăng ký mở thẻ trên App cao (kỳ vọng &gt;65% đối với tệp khách hàng nhận được đề xuất Pre-approved offer) nhờ loại bỏ các rào cản về thủ tục và thời gian chờ đợi.</li>
+<li><b>Thúc đẩy Cross-selling &amp; Engagement:</b> Tăng cường mức độ gắn kết của khách hàng với hệ sinh thái ngân hàng số, khuyến khích khách hàng sử dụng thêm các dịch vụ thanh toán không tiền mặt và các sản phẩm tài chính khác.</li></ul></td></tr>
+<tr><td>Người dùng</td><td><ul>
+<li><b>Trải nghiệm "Zero-Touch" &amp; Tức thì (Instant Gratification):</b> Không cần ra chi nhánh, không cần chuẩn bị hồ sơ chứng minh thu nhập phức tạp (sao kê lương, hợp đồng lao động).</li>
+<li>Nhận Thẻ ảo (Virtual Card) trực tuyến, sẵn sàng liên kết Apple Pay/Google Pay để chi tiêu online ngay lập tức.</li>
+<li><b>Bảo toàn quyền lợi tài chính cá nhân:</b> Khách hàng được cấp hạn mức tín dụng dựa trên uy tín tài chính từ sổ tiết kiệm online nhưng vẫn giữ nguyên 100% quyền lợi và tính linh hoạt của sổ tiết kiệm (không bị phong tỏa vốn, tiếp tục sinh lãi bình thường).</li></ul></td></tr>
+<tr><td>Ngân hàng</td><td><ul>
+<li><b>Nâng cao năng lực cạnh tranh công nghệ:</b> Định vị ngân hàng là đơn vị tiên phong cung cấp dòng thẻ tín dụng số phát hành tức thì hoàn toàn không giấy tờ, mang lại trải nghiệm số hóa vượt trội trên thị trường.</li>
+<li><b>Giảm thiểu tỷ lệ nợ xấu (NPL):</b> Duy trì tỷ lệ nợ xấu của tệp khách hàng cấp thẻ theo hình thức tín nhiệm này ở mức thấp (dưới 0.3%).</li></ul></td></tr>
+</table>
+<h3>2.4 Tài liệu tham khảo</h3>
+<table>
+<tr><th>Tài liệu</th><th>Mô tả</th><th>Trạng thái</th></tr>
+<tr><td>BRD</td><td>Business Requirements Document — yêu cầu nghiệp vụ tổng quan</td><td>✅ Hoàn thành</td></tr>
+<tr><td>FDD — Functional Decomposition Diagram</td><td>Sơ đồ phân rã chức năng toàn bộ app</td><td>✅ Hoàn thành</td></tr>
+<tr><td>UCS Diagram UC01–UC03</td><td>Sơ đồ use case cho 3 tính năng mới</td><td>✅ Hoàn thành</td></tr>
+<tr><td>UC Description UC01–UC03</td><td>Mô tả chi tiết 3 use case chính</td><td>✅ Hoàn thành</td></tr>
+<tr><td>Activity Diagram AD01–AD03</td><td>Sơ đồ luồng hoạt động cho 3 UC</td><td>✅ Hoàn thành</td></tr>
+<tr><td>Wireframe — Figma</td><td>Bản thiết kế UI/UX của ứng dụng</td><td>✅ Hoàn thành</td></tr>
+<tr><td>BPMN — Current &amp; Proposed Process</td><td>Sơ đồ quy trình hiện tại và đề xuất</td><td>✅ Hoàn thành</td></tr>
+</table>
+
+<h2 id="s3">3. Mô tả chung (General description)</h2>
+<h3>3.1 Product Functions — Chức năng chính</h3>
+<p>Hệ thống cung cấp 5 nhóm chức năng chính:</p>
+<table>
+<tr><th>Nhóm chức năng</th><th>Mô tả tóm tắt</th></tr>
+<tr><td>Đăng ký Mở thẻ tín dụng</td><td>Hỗ trợ khách hàng nhận diện điều kiện, tự động điền thông tin định danh và xác thực hợp đồng điện tử để mở thẻ nhanh chóng.</td></tr>
+<tr><td>Lựa chọn Dòng thẻ &amp; Loại thẻ</td><td>Cho phép xem danh mục dòng thẻ, tự động tính toán hạn mức tín dụng và lựa chọn hình thức phát hành thẻ phù hợp.</td></tr>
+<tr><td>Phê duyệt và Khởi tạo thẻ</td><td>Tự động phê duyệt hồ sơ, khởi tạo bản ghi thẻ ảo và cung cấp cơ chế kích hoạt linh hoạt kèm bảo mật thông tin.</td></tr>
+<tr><td>Quản lý Tiện ích Thẻ</td><td>Cung cấp công cụ tự quản trị giúp khách hàng chủ động khóa/mở thẻ tạm thời, xác thực sinh trắc học và liên kết nhanh với ví điện tử.</td></tr>
+<tr><td>Hỗ trợ</td><td>Cung cấp hệ thống giải đáp câu hỏi thường gặp và kết nối tổng đài trực tuyến để hỗ trợ khách hàng xử lý sự cố kịp thời.</td></tr>
+</table>
+<h4>3.1.2 Sơ đồ phân rã chức năng (FDD)</h4>
+<figure><img src="assets/srs-fdd.png" alt="Functional decomposition diagram"><figcaption>Functional Decomposition Diagram</figcaption></figure>
+<h3>3.2 User Classes — Phân loại người dùng</h3>
+<table>
+<tr><th>Actor</th><th>Mô tả</th><th>Quyền hạn chính</th></tr>
+<tr><td>User (End User)</td><td>Khách hàng cá nhân hiện hữu có Sổ tiết kiệm online ≥ 6 tháng (200tr – 500tr).</td><td>Nhận offer, cấu hình hạn mức, nhận thẻ ảo</td></tr>
+<tr><td>Hệ thống Core Banking</td><td>Hệ thống quản lý tài khoản và phát hành thẻ tự động.</td><td>Khởi tạo thông tin thẻ, phát sinh luồng in thẻ vật lý</td></tr>
+<tr><td>Bộ phận Risk Management</td><td>Đội ngũ quản trị rủi ro nội bộ.</td><td>Cấu hình Tiêu chí lọc tệp Pre-approved (Định kỳ đẩy tệp đủ điều kiện)</td></tr>
+<tr><td>Admin/CS</td><td>Bộ phận vận hành</td><td>Quản lý toàn hệ thống, Xử lý khiếu nại, Cấu hình</td></tr>
+</table>
+
+<h2 id="s4">4. Business Process Current — Quy trình hiện tại</h2>
+<h3>4.1 Mô tả quy trình</h3>
+<p><b>Bước 1:</b> Khách hàng đến Chi nhánh / Phòng giao dịch.<br><b>Bước 2:</b> Khách hàng cung cấp CCCD, Chứng minh thu nhập / Sổ tiết kiệm giấy.<br><b>Bước 3:</b> Giao dịch viên nhập hồ sơ lên hệ thống.<br><b>Bước 4:</b> Bộ phận Thẩm định kiểm tra CIC và hồ sơ (Mất 3–5 ngày).<br><b>Bước 5:</b> Phê duyệt &amp; Phát hành thẻ vật lý → Chờ giao thẻ 5–7 ngày. (Hạn chế: Thời gian lâu, thủ tục giấy tờ phức tạp, tỷ lệ bỏ dở cao).</p>
+<h3>4.2 BPMN — Sơ đồ quy trình hiện tại</h3>
+<figure><img src="assets/srs-bpmn-as-is.png" alt="As-Is BPMN"><figcaption>As-Is: card registration at the branch</figcaption></figure>
+
+<h2 id="s5">5. Business Process Propose — Quy trình đề xuất</h2>
+<h3>5.1 Mô tả quy trình đề xuất</h3>
+<p><b>Bước 1:</b> Khách hàng đăng nhập vào mobile app ngân hàng, sau đó nhấn vào banner hoặc widget <i>"Mở thẻ tín dụng ngay"</i> để bắt đầu quá trình đăng ký (luồng Pre-approved).<br>
+<b>Bước 2:</b> Hệ thống hiển thị danh sách các dòng thẻ tín dụng khả dụng kèm theo thông tin hạn mức đề xuất, khách hàng tiến hành chọn dòng thẻ mong muốn đăng ký.<br>
+<b>Bước 3:</b> Hệ thống tự động điền các thông tin cá nhân có sẵn của khách hàng từ dữ liệu định danh (CIF/eKYC), khách hàng kiểm tra lại thông tin và xác nhận.<br>
+<b>Bước 4:</b> Khách hàng lựa chọn hình thức phát hành (chỉ lấy Thẻ phi vật lý hoặc đăng ký nhận thêm Thẻ vật lý giao tận nhà nếu có nhu cầu).<br>
+<b>Bước 5:</b> Hệ thống gửi mã xác thực (OTP) tới số điện thoại của khách hàng. Khách hàng nhập mã OTP để đăng ký mở thẻ.<br>
+<b>Bước 6:</b> Hệ thống tiếp nhận thông tin đăng ký, thực hiện phê duyệt tự động.<br>
+<b>Bước 7:</b> Khách hàng nhận thông báo kết quả phê duyệt thành công trên ứng dụng và lựa chọn thời điểm kích hoạt thẻ (kích hoạt ngay để sử dụng liền hoặc kích hoạt sau).</p>
+<h3>5.2 BPMN — Sơ đồ quy trình đề xuất</h3>
+<figure><img src="assets/srs-bpmn-to-be.png" alt="To-Be BPMN"><figcaption>To-Be: online registration in the mobile app</figcaption></figure>
+
+<h2 id="s6">6. Use Cases</h2>
+<h3>6.1 UC01 — Đăng ký Thẻ</h3>
+<h4>6.1.1 Use Case Diagram</h4>
+<figure><img src="assets/srs-uc01-usecase.png" alt="UC01 use case diagram"></figure>
+<h4>6.1.2 Use Case Description</h4>
+<table>
+<tr><th style="width:24%">Use Case ID</th><td>UC01</td></tr>
+<tr><th>Use Case Name</th><td>Đăng ký Thẻ phi vật lý trực tuyến</td></tr>
+<tr><th>Description</th><td>Cho phép khách hàng thuộc tệp phê duyệt trước (Pre-approved) thực hiện mở thẻ tín dụng phi vật lý (Virtual Card) 100% online trên Mobile Banking App. Hệ thống tự động lấy thông tin cá nhân, tính toán hạn mức tối đa dựa trên sổ tiết kiệm online và phát hành thẻ ảo tức thì để sử dụng ngay.</td></tr>
+<tr><th>Main Actor</th><td>Người dùng / Khách hàng cá nhân (User)</td></tr>
+<tr><th>Actor phụ</th><td>Hệ thống Core Banking, Hệ thống Card Management Engine, Cổng SMS/Smart OTP</td></tr>
+<tr><th>Priority</th><td>Cao</td></tr>
+<tr><th>Pre-condition</th><td>1. Khách hàng đã đăng nhập thành công vào Mobile Banking App.<br>2. Khách hàng thuộc tệp Pre-approved: Sở hữu Sổ tiết kiệm online gửi từ 6 tháng trở lên, số dư từ 200 triệu - 500 triệu VNĐ, lịch sử tín dụng sạch (đã qua bộ lọc kiểm tra CIC định kỳ).<br>3. Khách hàng chưa sở hữu thẻ tín dụng dòng tương ứng tại ngân hàng.</td></tr>
+<tr><th>Trigger</th><td>Khách hàng bấm vào Banner/Widget thông báo "Khách hàng đủ điều kiện mở thẻ tín dụng phê duyệt trước" trên App.</td></tr>
+<tr><th>Basic Flow</th><td>1. Khách hàng bấm Banner/Widget "Mở thẻ tín dụng ngay" trên trang chủ hoặc trang chi tiết Sổ tiết kiệm.<br>2. Hệ thống hiển thị danh sách các Dòng thẻ tín dụng khả dụng (ví dụ: Cashback, Rewards, Platinum..). Khách hàng lựa chọn Dòng thẻ mong muốn.<br>3. Hệ thống tự động tính toán và hiển thị Hạn mức tối đa được phép đăng ký: {Max_Allowable_Limit} = min(80% × {Số dư Sổ tiết kiệm}, {Max Limit của Dòng thẻ đã chọn}).<br>4. Hệ thống tự động trích xuất và hiển thị các thông tin cá nhân sẵn có của khách hàng (Họ tên, CCCD, SĐT, Địa chỉ email) cùng hạn mức đăng ký đề xuất.<br>5. Khách hàng kiểm tra thông tin cá nhân và bấm "Xác nhận".<br>6. Khách hàng tích chọn hình thức phát hành "Thẻ phi vật lý (Virtual Card)".<br>7. Hệ thống gửi mã OTP xác thực (qua SMS hoặc Smart OTP). Khách hàng nhập mã OTP để ký xác thực giao dịch mở thẻ.<br>8. Hệ thống tự động kiểm tra OTP, phê duyệt hồ sơ và khởi tạo Thẻ phi vật lý trên hệ thống quản lý thẻ.<br>9. Hệ thống phát thông báo "Mở thẻ phi vật lý thành công! Thẻ ảo của bạn đã sẵn sàng sử dụng" trong vòng 2 – 5 phút và điều hướng khách hàng sang Màn hình Quản lý Thẻ.</td></tr>
+<tr><th>Alternative Flow</th><td><b>AF1: Khách hàng đăng ký nhận thêm Thẻ vật lý:</b><br>- Tại bước 6, ngoài Thẻ phi vật lý, khách hàng có thể tích chọn thêm "Nhận thẻ vật lý tại nhà" và nhập/xác nhận địa chỉ giao nhận.<br>- Sau khi cấp Thẻ ảo ở bước 9, hệ thống sẽ đẩy thêm yêu cầu in và giao thẻ vật lý sang bộ phận vận hành.</td></tr>
+<tr><th>Exception Flow</th><td><b>EF1: Mất kết nối mạng / Timeout hệ thống:</b><br>- Nếu kết nối bị ngắt trong lúc xử lý, hệ thống hủy phiên giao dịch, hiển thị thông báo: "Kết nối bị gián đoạn. Lỗi chưa tạo thẻ. Vui lòng thử lại sau."<br><b>EF2: Nhập sai mã OTP quá số lần quy định (3 lần):</b><br>- Hệ thống hủy giao dịch mở thẻ, hiển thị thông báo: "Mã OTP không chính xác quá 3 lần. Giao dịch đã bị hủy nhằm đảm bảo an toàn."</td></tr>
+<tr><th>Post-condition</th><td>1. Thẻ phi vật lý (Virtual Card) được khởi tạo thành công ở trạng thái Đang hoạt động và sẵn sàng liên kết ví/thanh toán online.<br>2. Bản ghi hồ sơ đăng ký mở thẻ được lưu vào cơ sở dữ liệu hệ thống.<br>3. Khách hàng nhận được Email/Notification thông báo mở thẻ kèm Thông tin thẻ.</td></tr>
+<tr><th>Business Rules</th><td><b>BR01 (Two-Tier Limit Rule):</b> Hạn mức đăng ký tối đa không được vượt quá 80% giá trị Sổ tiết kiệm và không được vượt quá Hạn mức tối đa quy định của Dòng thẻ lựa chọn (Max_Limit_Card).<br><b>BR02 (Authentication Rule):</b> Mọi giao dịch đăng ký mở thẻ bắt buộc phải qua xác thực OTP (Smart OTP / SMS OTP) chính chủ.<br><b>BR03 (100% Paperless &amp; Instant):</b> Quy trình xử lý tự động 100% không qua duyệt thủ công, thời gian hoàn tất phát hành Thẻ ảo ≤ 5 phút.</td></tr>
+</table>
+<h4>6.1.3 Activity Diagram</h4>
+<figure><img src="assets/srs-uc01-activity.png" alt="UC01 activity diagram" style="max-width:520px"></figure>
+
+<h3>6.2 UC02 — Phát hành &amp; Kích hoạt Thẻ ảo</h3>
+<h4>6.2.1 Use Case Diagram</h4>
+<figure><img src="assets/srs-uc02-usecase.png" alt="UC02 use case diagram"></figure>
+<h4>6.2.2 Use Case Description</h4>
+<table>
+<tr><th style="width:24%">Use Case ID</th><td>UC02</td></tr>
+<tr><th>Use Case Name</th><td>Phát hành &amp; Kích hoạt Thẻ ảo (Virtual Card)</td></tr>
+<tr><th>Description</th><td>Mô tả quá trình hệ thống tự động xử lý tạo bản ghi thẻ, khởi tạo dữ liệu bảo mật (Số thẻ, CVV, Expiry Date). Ngay sau khi hồ sơ (UC01) được phê duyệt, hệ thống cung cấp cho khách hàng tùy chọn "Kích hoạt thẻ ngay" để sử dụng liền hoặc "Đăng ký thẻ thành công (Chờ kích hoạt sau)". Nếu kích hoạt, khách hàng có thể xác thực eKYC/Biometric để xem đầy đủ thông tin thẻ và sử dụng ngay.</td></tr>
+<tr><th>Main Actor</th><td>Người dùng / Khách hàng cá nhân (User)</td></tr>
+<tr><th>Actor phụ</th><td>Hệ thống Core Card Banking, Hệ thống Quản lý Thẻ (Card Management System - CMS), Cổng SMS/Email Notification Engine</td></tr>
+<tr><th>Priority</th><td>Cao</td></tr>
+<tr><th>Pre-condition</th><td>1. Khách hàng đã hoàn tất thành công luồng Đăng ký Thẻ phi vật lý (UC01) và mã Smart OTP xác thực hợp lệ.<br>2. Hồ sơ đăng ký đạt trạng thái Được phê duyệt trên hệ thống.</td></tr>
+<tr><th>Trigger</th><td>Hệ thống nhận tín hiệu phê duyệt tự động thành công từ bước xác thực thông tin thẻ của UC01.</td></tr>
+<tr><th>Basic Flow</th><td>1. Hệ thống Core Card Banking tiếp nhận request phê duyệt và khởi tạo dữ liệu Thẻ phi vật lý (Virtual Card) bao gồm: Số thẻ (PAN), Ngày hết hạn (Expiry Date) và Mã bảo mật (CVV2) với trạng thái mặc định ban đầu là INACTIVE (Chờ kích hoạt).<br>2. Trong vòng 2–5 phút, Mobile Banking App hiển thị màn hình "Chúc mừng! Thẻ tín dụng của bạn đã được phê duyệt thành công".<br>3. Khách hàng vào trang quản lý thẻ và lựa chọn kích hoạt thẻ.<br>4. Hệ thống chuyển trạng thái thẻ trên Core Card từ INACTIVE → ACTIVE.<br>5. Hệ thống hiển thị thông tin thẻ đầy đủ (Số thẻ 16 chữ số, Expiry Date, Mã CVV).<br>6. Thẻ ảo sẵn sàng sử dụng ngay để thanh toán thương mại điện tử (e-Commerce) hoặc liên kết vào Apple Pay / Google Pay.<br>7. Hệ thống tự động gửi SMS/Email xác nhận phát hành và kích hoạt thẻ thành công.</td></tr>
+<tr><th>Alternative Flow</th><td><b>AF1: Khách hàng lựa chọn "Kích hoạt sau":</b><br>- Tại bước 3, khách hàng không chọn nút "Kích hoạt ngay".<br>- Hệ thống lưu trạng thái thẻ là INACTIVE (Chờ kích hoạt).<br>- App điều hướng khách hàng về Trang chủ hoặc Màn hình Quản lý Thẻ với thẻ ảo ở trạng thái "Chưa kích hoạt". Khách hàng có thể bấm nút "Kích hoạt thẻ" và xác thực OTP/Biometric bất kỳ lúc nào để chuyển thẻ sang ACTIVE.<br><b>AF2: Liên kết nhanh Ví điện tử (Apple Pay/Google Pay):</b><br>- Tại bước 9, sau khi kích hoạt ngay thành công, hệ thống hiển thị nút "Thêm vào Apple Wallet" / "Thêm vào Google Pay". Khách hàng bấm chọn để đẩy thông tin thẻ sang ví điện tử.</td></tr>
+<tr><th>Exception Flow</th><td><b>EF1: Core Card bị nghẽn mạng / Phản hồi chậm (&gt; 5 phút):</b><br>- Nếu Core Card chưa trả về kết quả trong 5 phút, App hiển thị thông báo: "Thẻ của bạn đang được xử lý khởi tạo. Hệ thống sẽ gửi thông báo ngay khi hoàn tất." Trạng thái hồ sơ chuyển sang PROCESSING. Sau khi Core xử lý xong, hệ thống gửi Push Notification.</td></tr>
+<tr><th>Post-condition</th><td>1. Thẻ ảo được khởi tạo thành công trên Core Card với trạng thái ACTIVE (nếu chọn kích hoạt ngay) hoặc INACTIVE (nếu chọn kích hoạt sau).<br>2. Thông tin thẻ (mã hóa) được lưu trữ an toàn tuân thủ chuẩn PCI-DSS.<br>3. Khách hàng nhận được Email/SMS thông báo kết quả.</td></tr>
+<tr><th>Business Rules</th><td><b>BR01 (Activation Flexibility Rule):</b> Cho phép người dùng chủ động chọn thời điểm kích hoạt thẻ. Thẻ ở trạng thái INACTIVE sẽ bị từ chối mọi giao dịch thanh toán cho đến khi người dùng chủ động chuyển sang ACTIVE.<br><b>BR02 (PCI-DSS Security Rule):</b> Thông tin nhạy cảm của thẻ (Số thẻ đầy đủ, mã CVV) bắt buộc phải mã hóa AES-256 khi truyền tải và chỉ được hiển thị đầy đủ sau khi thẻ đã ở trạng thái ACTIVE.<br><b>BR03 (Display Timeout Rule):</b> Thông tin Số thẻ đầy đủ và mã CVV2 chỉ được hiển thị trên giao diện tối đa 60 giây mỗi lần mở, sau đó tự động ẩn đi (****) để chống lộ thông tin.</td></tr>
+</table>
+<h4>6.2.3 Activity Diagram</h4>
+<figure><img src="assets/srs-uc02-activity.png" alt="UC02 activity diagram"></figure>
+
+<h3>6.3 UC03 — Quản lý Thẻ (Khóa/Mở Thẻ)</h3>
+<h4>6.3.1 Use Case Diagram</h4>
+<figure><img src="assets/srs-uc03-usecase.png" alt="UC03 use case diagram"></figure>
+<h4>6.3.2 Use Case Description</h4>
+<table>
+<tr><th style="width:24%">Use Case ID</th><td>UC03</td></tr>
+<tr><th>Use Case Name</th><td>Quản lý Thẻ — Khóa/Mở Thẻ</td></tr>
+<tr><th>Description</th><td>Cung cấp cho khách hàng bộ công cụ tự quản trị thẻ tín dụng (Thẻ ảo / Thẻ vật lý) linh hoạt và an toàn ngay trên Mobile Banking App. Khách hàng có thể chủ động <b>Khóa/Mở khóa thẻ tạm thời (Bật/Tắt thẻ)</b> với hiệu lực áp dụng Real-time mà không cần đến chi nhánh hay liên hệ tổng đài.</td></tr>
+<tr><th>Main Actor</th><td>Người dùng / Khách hàng cá nhân (User)</td></tr>
+<tr><th>Actor phụ</th><td>Hệ thống Core Card Banking, Hệ thống Quản lý Thẻ (Card Management System - CMS), Cổng Xác thực Smart OTP / Biometric</td></tr>
+<tr><th>Priority</th><td>Cao</td></tr>
+<tr><th>Pre-condition</th><td>1. Khách hàng đã đăng nhập thành công vào Mobile Banking App.<br>2. Khách hàng đã sở hữu Thẻ tín dụng (Thẻ ảo hoặc Thẻ vật lý) do ngân hàng phát hành (đã hoàn tất UC01 &amp; UC02).</td></tr>
+<tr><th>Trigger</th><td>Khách hàng chủ động truy cập vào mục <i>"Quản lý Thẻ tín dụng"</i> trên Mobile Banking App và chọn thao tác thay đổi Trạng thái thẻ.</td></tr>
+<tr><th>Basic Flow</th><td>1. Khách hàng truy cập Màn hình "Quản lý Thẻ tín dụng" trên App.<br>2. Khách hàng gạt nút Toggle "Trạng thái hoạt động" (chuyển từ On → Off hoặc ngược lại).<br>3. Hệ thống hiển thị hộp thoại xác nhận kèm yêu cầu xác thực Smart OTP hoặc Biometric (FaceID/Vân tay).<br>4. Khách hàng thực hiện xác thực thành công.<br>5. Hệ thống gửi lệnh Real-time sang Core Card Banking để cập nhật trạng thái thẻ tức thì:<br>&nbsp;&nbsp;• Tắt (Deactivate): Thẻ chuyển sang trạng thái Khóa tạm thời (TEMPORARY_LOCKED). Tất cả các giao dịch quẹt thẻ/online phát sinh sau thời điểm này sẽ bị từ chối.<br>&nbsp;&nbsp;• Bật (Activate): Thẻ quay lại trạng thái Đang hoạt động (ACTIVE) để giao dịch bình thường.<br>6. Hệ thống hiển thị Toast Message thông báo "Cập nhật trạng thái thẻ thành công".</td></tr>
+<tr><th>Alternative Flow</th><td><b>AF1: Khách hàng hủy thao tác trước khi xác thực:</b><br>- Tại bước 3, nếu khách hàng chọn "Hủy" hoặc tắt hộp thoại xác nhận, hệ thống giữ nguyên trạng thái thẻ/hạn mức ngày hiện tại và quay về màn hình Quản lý Thẻ.</td></tr>
+<tr><th>Exception Flow</th><td><b>EF1: Xác thực Smart OTP / Biometric thất bại:</b><br>- Nếu khách hàng nhập sai Smart OTP hoặc quét FaceID/Vân tay không khớp quá 3 lần, hệ thống hủy thao tác, giữ nguyên cấu hình thẻ hiện tại và hiển thị thông báo: "Xác thực không thành công. Thao tác bị hủy nhằm bảo đảm an toàn."<br><b>EF2: Lỗi kết nối Core Card Banking:</b><br>- Nếu hệ thống Backend không thể gửi lệnh cập nhật sang Core Card do sự cố mạng, hệ thống hoàn tiền/rollback thao tác, giữ nguyên trạng thái cũ và báo lỗi: "Hệ thống tạm thời không thể cập nhật. Vui lòng thử lại sau ít phút."</td></tr>
+<tr><th>Post-condition</th><td>1. Trạng thái thẻ (ACTIVE hoặc TEMPORARY_LOCKED) mới được cập nhật chính xác trên CSDL và Core Card Banking.<br>2. Cấu hình mới có hiệu lực áp dụng Real-time (≤ 1s) cho tất cả các kênh thanh toán (POS, e-Commerce, ATM, Apple Pay/Google Pay).<br>3. Hệ thống lưu nhật ký giao dịch (Audit Log) để phục vụ tra soát rủi ro.<br>4. Khách hàng nhận được Push Notification xác nhận thay đổi cấu hình thẻ thành công.</td></tr>
+<tr><th>Business Rules</th><td><b>BR01 (Real-time Enforcement):</b> Mọi thay đổi về trạng thái Khóa/Mở thẻ và Hạn mức giao dịch ngày phải được đồng bộ và có hiệu lực tức thì (≤ 1.0 giây) trên toàn bộ hệ thống thanh toán.<br><b>BR02 (Daily Limit Ceiling Rule):</b> Hạn mức giao dịch trong ngày do khách hàng tự cài đặt tuyệt đối không được phép vượt quá Hạn mức thẻ tối đa (Credit Limit) đã được phê duyệt ở UC01.<br><b>BR03 (Mandatory Authentication Rule):</b> Bắt buộc phải thực hiện xác thực Smart OTP hoặc Biometric chính chủ cho mọi thao tác thay đổi trạng thái hoặc hạn mức thẻ.</td></tr>
+</table>
+<h4>6.3.3 Activity Diagram</h4>
+<figure><img src="assets/srs-uc03-activity.png" alt="UC03 activity diagram" style="max-width:640px"></figure>
+
+<h2 id="s7">7. Functional Requirements &amp; Non-Functional Requirements</h2>
+<p>Mức độ ưu tiên: 1 = Cao (bắt buộc) | 2 = Trung bình | 3 = Thấp</p>
+<h3>7.1 Functional Requirements</h3>
+<table>
+<tr><th>ID</th><th>Tên chức năng</th><th>Mô tả</th><th>Ưu tiên</th></tr>
+<tr><td>FR01</td><td>Kiểm tra Tệp Pre-approved</td><td>Tự động quét hiển thị đề xuất mở thẻ cho khách hàng đủ điều kiện mà không yêu cầu phong tỏa sổ tiết kiệm.</td><td>Cao (1)</td></tr>
+<tr><td>FR02</td><td>Xác thực OTP</td><td>Xác thực chính chủ qua Smart OTP.</td><td>Cao (1)</td></tr>
+<tr><td>FR03</td><td>Phát hành Thẻ phi vật lý Tức thì</td><td>Khởi tạo Thẻ ảo trên App trong 1–3 phút ngay sau khi ký hợp đồng.</td><td>Cao (1)</td></tr>
+<tr><td>FR04</td><td>Bật / Tắt Thẻ Tức thì</td><td>Cho phép Bật (Activate) / Tắt (Deactivate/Lock) trạng thái thẻ ngay trên App với hiệu lực Real-time.</td><td>Cao (1)</td></tr>
+<tr><td>FR05</td><td>Quản lý Hạn mức Ngày</td><td>Cho phép thay đổi Hạn mức chi tiêu/giao dịch tối đa trong 1 ngày (≤ Hạn mức thẻ).</td><td>Cao (1)</td></tr>
+<tr><td>FR06</td><td>Hiển thị Thông tin Thẻ An toàn</td><td>Cho phép xem Số thẻ đầy đủ, Ngày hết hạn và CVV sau khi xác thực bảo mật.</td><td>Cao (1)</td></tr>
+</table>
+<h3>7.2 Non-Functional Requirements</h3>
+<table>
+<tr><th>ID</th><th>Loại</th><th>Yêu cầu cụ thể</th><th>Ưu tiên</th></tr>
+<tr><td>NFR01</td><td>Tốc độ Xử lý</td><td>Phát hành Thẻ ảo dùng ngay trong ≤5 phút.</td><td>Cao (1)</td></tr>
+<tr><td>NFR02</td><td>Tốc độ Bật/Tắt thẻ</td><td>Thao tác Bật/Tắt thẻ hoặc đổi Hạn mức ngày có hiệu lực trên Core Banking trong ≤1 giây.</td><td>Cao (1)</td></tr>
+<tr><td>NFR03</td><td>Bảo mật (Security)</td><td>Tuân thủ tiêu chuẩn PCI-DSS. Mọi thao tác thay đổi trạng thái/hạn mức thẻ đều bắt buộc xác thực Smart OTP/Biometric.</td><td>Cao (1)</td></tr>
+<tr><td>NFR04</td><td>Tính sẵn sàng</td><td>Module Quản lý Thẻ hoạt động 24/7 với Uptime ≥99.9%.</td><td>Cao (1)</td></tr>
+</table>
+<p style="text-align:center;color:var(--muted)">— Hết tài liệu SRS —</p>
+<p><a class="btn" href="index.html#projects">← Back to portfolio</a></p>
+</div>
+</body>
+</html>
