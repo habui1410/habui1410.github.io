@@ -17,8 +17,8 @@ nav a{margin-left:22px;font-size:14px;color:var(--muted)}nav a:hover{color:var(-
 .hero-top,.hero-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--text);position:relative;z-index:3}
 .hero-top{margin-bottom:8vw}.hero-bottom{margin-top:3vw;letter-spacing:.08em;text-transform:none;font-size:14px}
 .hero-title{position:relative;text-align:center;z-index:2}
-.hero-title .big{display:block;font-family:'Montserrat','Inter',Arial,sans-serif;font-weight:900;font-size:clamp(56px,17.5vw,230px);line-height:.86;letter-spacing:-.05em;color:#13293d}
-.hero-title .script{position:absolute;left:50%;top:50%;transform:translate(-50%,-46%) rotate(-5deg);font-family:'Mrs Saint Delafield','Segoe Script','Brush Script MT',cursive;font-size:clamp(46px,12.5vw,170px);color:#f00202;white-space:nowrap;line-height:1;text-shadow:0 2px 0 rgba(232,233,235,.55)}
+.hero-title .big{display:block;font-family:'Montserrat','Inter',Arial,sans-serif;font-weight:900;font-size:clamp(56px,17.5vw,230px);line-height:.86;letter-spacing:-.05em;color: #a7c7e7;}
+.hero-title .script{position:absolute;left:50%;top:50%;transform:translate(-50%,-46%) rotate(-5deg);font-family:'Mrs Saint Delafield','Segoe Script','Brush Script MT',cursive;font-size:clamp(46px,12.5vw,170px);color: #0d357f;white-space:nowrap;line-height:1;text-shadow:0 2px 0 rgba(232,233,235,.55)}
 .hero-copy{max-width:640px;margin:36px auto 0;text-align:center;position:relative;z-index:3}
 .hero-copy .eyebrow{margin-bottom:10px}
 .hero-copy p{font-size:19px;color:var(--muted);margin:0 0 24px}
