@@ -17,8 +17,27 @@ nav a{margin-left:22px;font-size:14px;color:var(--muted)}nav a:hover{color:var(-
 .hero-top,.hero-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--text);position:relative;z-index:3}
 .hero-top{margin-bottom:8vw}.hero-bottom{margin-top:3vw;letter-spacing:.08em;text-transform:none;font-size:14px}
 .hero-title{position:relative;text-align:center;z-index:2}
-.hero-title .big{display:block;font-family:'Montserrat','Inter',Arial,sans-serif;font-weight:900;font-size:clamp(56px,17.5vw,230px);line-height:.86;letter-spacing:-.05em;color:#89CFF0}
-.hero-title .script{position:absolute;left:50%;top:50%;transform:translate(-50%,-46%) rotate(-5deg);font-family:'Alex Brush','Brush Script MT',cursive;font-size:clamp(46px,12.5vw,170px);color:#111111;white-space:nowrap;line-height:1;text-shadow:0 2px 0 rgba(232,233,235,.55)}
+.hero-title .big {
+  display: block;
+  font-family: 'Archivo Black', 'Impact', sans-serif;
+  font-weight: 400; /* Archivo Black mặc định đã siêu đậm */
+  font-size: clamp(60px, 18vw, 240px);
+  line-height: 0.85;
+  letter-spacing: -0.075em; /* Ép sát các chữ cái giống mẫu */
+  color: #A7C7E7; /* Xanh pastel thanh lịch */
+  user-select: none;
+.hero-title .script {
+  position: absolute;
+  left: 52%;
+  top: 54%;
+  transform: translate(-50%, -50%) rotate(-7deg);
+  font-family: 'Qwitcher Grypen', cursive;
+  font-weight: 700;
+  font-size: clamp(68px, 19vw, 250px); /* Phóng to để nét vươn dài qua các chữ cái */
+  color: #1A1A1A; /* Đen than sang trọng, đỡ gắt hơn đen tuyền #000 */
+  white-space: nowrap;
+  line-height: 1;
+  pointer-events: none;
 .hero-copy{max-width:640px;margin:36px auto 0;text-align:center;position:relative;z-index:3}
 .hero-copy .eyebrow{margin-bottom:10px}
 .hero-copy p{font-size:19px;color:var(--muted);margin:0 0 24px}
