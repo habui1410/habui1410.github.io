@@ -16,6 +16,16 @@
   font-weight: 400;
   font-display: swap;
 }
+@font-face {
+  font-family: "Handgone";
+  src:
+    url("../assets/fonts/Handgone.ttf") format("woff2"),
+    url("../assets/fonts/Handgone.ttf") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg: #f9fafb;
   --paper: #ffffff;
@@ -149,10 +159,13 @@ nav a:hover {
   position: absolute;
   left: 50%;
   top: 50%;
-  transform: translate(-50%, -46%) rotate(-5deg);
-  font-family:
-    "Mrs Saint Delafield", "Segoe Script", "Brush Script MT", cursive;
-  font-size: clamp(46px, 12.5vw, 170px);
+  transform: translate(-50%, -46%) rotate(-3deg);
+  /* font-family:
+    "Mrs Saint Delafield", "Segoe Script", "Brush Script MT", cursive; */
+  font-family: "Handgone";
+  /* font-size: clamp(46px, 12.5vw, 170px); */
+  font-size: clamp(32px, 5.15vw, 70px);
+  letter-spacing: -0.04em;
   /* color: #f00202; */
   color: #0d357f;
   white-space: nowrap;
@@ -722,7 +735,7 @@ footer {
     font-size: 19.5vw;
   }
   .hero-title .script {
-    font-size: 19vw;
+    font-size: 5vw;
     transform: translate(-50%, -44%) rotate(-5deg);
   }
   .hero-bottom {
