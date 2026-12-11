@@ -838,7 +838,7 @@ footer {
   font-size: 20px;
   line-height: 1.2;
   color: #000000;
-  font-weight: 600;
+  font-weight: 800;
   width: 100%;
   text-align: center;
   padding-bottom: 20px;
@@ -866,7 +866,7 @@ footer {
 
 .milestone-card .title {
   font-size: 22px;
-  font-weight: 600;
+  font-weight: 700;
   color: #000000;
   line-height: 1.2;
   margin: 0 0 1rem 0;
@@ -874,16 +874,15 @@ footer {
 }
 
 .milestone-card .description {
-  font-size: 1rem;
+  font-size: 15.5px;
   line-height: 1.4;
-  color: #000000;
+  color: var(--muted);
   font-weight: 400;
   text-align: justify;
   margin: 0;
 }
 
 .milestone-card .logo-container {
-  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -892,5 +891,5 @@ footer {
 }
 
 .milestone-card .logo-container .logo {
-  max-width: 70%;
+  max-width: 100%;
 }
