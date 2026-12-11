@@ -367,10 +367,58 @@ h3 {
   z-index: 2;
 }
 .timeline {
-  border-left: 2px solid var(--line);
+  /* border-left: 2px solid var(--line);
   margin-left: 6px;
-  padding-left: 28px;
+  padding-left: 28px; */
+  position: relative;
+  padding: 20px;
 }
+
+.timeline .swiper-slide {
+  position: relative;
+  height: auto;
+}
+
+.timeline .liner {
+  width: calc(100% - 40px);
+  height: 2px;
+  background-color: #000000;
+  position: absolute;
+  top: 63px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.timeline .navigation {
+  position: relative;
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.timeline .swiper-button-prev,
+.timeline .swiper-button-next {
+  position: relative;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 100%;
+  background-color: #ffffff;
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+  margin: 0;
+}
+
+.timeline .swiper-button-prev > *,
+.timeline .swiper-button-next > * {
+  padding: 10px;
+  fill: #000000 !important;
+  color: #000000 !important;
+}
+
 .tl {
   position: relative;
   margin-bottom: 30px;
@@ -774,4 +822,75 @@ footer {
   .project img {
     box-shadow: 6px 6px 0 var(--peach);
   }
+}
+
+/* milestone card */
+.milestone-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+}
+
+.milestone-card .years {
+  position: relative;
+  font-size: 20px;
+  line-height: 1.2;
+  color: #000000;
+  font-weight: 600;
+  width: 100%;
+  text-align: center;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+}
+
+.milestone-card .years::before {
+  content: "";
+  position: absolute;
+  top: calc(100% - 3px);
+  left: 50%;
+  transform: translate(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #000000;
+}
+
+.milestone-card .body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.milestone-card .title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #000000;
+  line-height: 1.2;
+  margin: 0 0 1rem 0;
+  text-align: center;
+}
+
+.milestone-card .description {
+  font-size: 1rem;
+  line-height: 1.4;
+  color: #000000;
+  font-weight: 400;
+  text-align: justify;
+  margin: 0;
+}
+
+.milestone-card .logo-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+  aspect-ratio: 16/9;
+}
+
+.milestone-card .logo-container .logo {
+  max-width: 70%;
 }
